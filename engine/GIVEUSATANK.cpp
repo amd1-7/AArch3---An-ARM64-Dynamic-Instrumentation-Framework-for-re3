@@ -1,13 +1,14 @@
 #include "GIVEUSATANK.hpp"
 #include <dlfcn.h>
 #include <thread>
-
-spawnVehiculeFunc spawnVehicle = nullptr;
+#include <dispatch/dispatch.h>
 
 void GiveUsATank::Activate(){
     std::lock_guard<std::mutex> verrou(this->mtx);
-    spawnVehicle(static_cast<int>(eSpawnVehicle::VEH_RHINO));
-    spdlog::info("[GIVEUSATANK.cpp] spawn Tank");
+    dispatch_async(dispatch_get_main_queue(),^{
+        spawnVehicle(static_cast<int>(eSpawnVehicle::VEH_RHINO));
+        spdlog::info("[GIVEUSATANK.cpp] success tank spawned");
+    });
 }
 
 __attribute__((constructor))
