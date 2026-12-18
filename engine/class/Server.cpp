@@ -1,5 +1,4 @@
 #include "class/Server.hpp"
-#include <spdlog/spdlog.h>
 
 bool Server::create_socketAddr(){
     this->addr.sin_len = sizeof(this->addr);
@@ -15,8 +14,8 @@ bool Server::create_socketAddr(){
     inet_ntop(AF_INET,&addr.sin_addr,ip,sizeof(ip));
 
     spdlog::info("[Server.cpp] sucess of initialization of socket's address:");
-    spdlog::info("IP: %s",ip);
-    spdlog::info("IP: %d",ntohs(this->addr.sin_port));
+    spdlog::info("IP: {}",ip);
+    spdlog::info("IP: {}",ntohs(this->addr.sin_port));
     return true;
 }
 
@@ -38,7 +37,7 @@ bool Server::Start(){
     }
 
     int oui = 1;
-    setsockopt(this->my_socket,SOCK_STREAM,SO_REUSEADDR,&oui,sizeof(oui));
+    setsockopt(this->my_socket,SOL_SOCKET,SO_REUSEADDR,&oui,sizeof(oui));
 
     if(bind(this->my_socket,reinterpret_cast<sockaddr*>(&this->addr),sizeof(this->addr)) == -1){
         spdlog::error("[Server.cpp] error of linking address to socket:");
@@ -68,6 +67,9 @@ bool Server::Start(){
             if(0 < n){
                 this->Activate();
                 send(client,msg,std::strlen(msg),0);
+                break;
+            }
+            else if(0 == n){
                 break;
             }
              spdlog::error("[Server.cpp] error of input client:");
