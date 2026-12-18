@@ -18,11 +18,11 @@
 
             bool Start();
         protected:
+            bool ok = false;
             sockaddr_in addr{};
             int my_socket;
-            bool ok = false;
-        private:
             std::mutex mtx;
+        private:
             int port;
             bool create_socketAddr(int port);
             bool create_socket();
