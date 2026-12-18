@@ -9,18 +9,25 @@ bool BitchAndMoney::Activate(pid_t p,mach_vm_address_t addrPlayerInfo){
     mach_vm_address_t addrMoneyDisplay = addrPlayerInfo + static_cast<mach_vm_address_t>(212);
 
     int money = 0;
-    bool readMoneyValue = this->readValue(task,addrMoney,money);
+    bool ok = false;
+    
+    {
+        std::lock_guard verrou(this->mtx);
 
-    if(!readMoneyValue)return false;
-    money += 250000;
-    if(money < 0) money = 2147483647;
+        if(this->readValue(task,addrMoney,money)){
+            spdlog::info("[DEBUG] money lu = {}", money);
+            if(2147483647 - 250000 < money) money = 2147483647;
+            else money += 250000;
 
-    bool modifyMoney = this->modifyValue(task,addrMoney,money);
-    bool modifyMoneyDisplay = this->modifyValue(task,addrMoneyDisplay,money);
+            bool modifyMoney = this->modifyValue(task,addrMoney,money);
+            bool modifyMoneyDisplay = this->modifyValue(task,addrMoneyDisplay,money);
+
+            ok = modifyMoneyDisplay && modifyMoney;
+        }
+    }
 
     mach_port_deallocate(mach_task_self(),task);
-
-    if(modifyMoney && modifyMoneyDisplay) return true;
+    if(ok) return true;
 
     spdlog::info("[BITCH&MONEY.cpp] error modify value...");
     return false;

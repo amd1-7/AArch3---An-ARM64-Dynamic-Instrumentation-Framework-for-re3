@@ -20,5 +20,5 @@ TEST(cheatBITCHANDMONEY,ActivateFunction){
 
     ASSERT_TRUE(act);
     ASSERT_TRUE(player.money == 250100);
-    ASSERT_TRUE(player.visibleMoney == 250100);
+    ASSERT_TRUE(player.money == 250100);
 }

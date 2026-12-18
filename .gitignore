@@ -302,3 +302,4 @@ Testing/
 /framework/_native
 .vscode
 /src
+*.DS_Store.DS_Store
