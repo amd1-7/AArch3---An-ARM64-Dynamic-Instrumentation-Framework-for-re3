@@ -3,6 +3,8 @@
 #include <thread>
 #include <dispatch/dispatch.h>
 
+spawnVehiculeFunc spawnVehicle = nullptr;
+
 void GiveUsATank::Activate(){
     std::lock_guard<std::mutex> verrou(this->mtx);
     dispatch_async(dispatch_get_main_queue(),^{
