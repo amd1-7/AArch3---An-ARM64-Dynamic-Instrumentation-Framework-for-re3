@@ -299,3 +299,6 @@ Testing/
 ### ==========================
 
 /scanner/outputScript
+/framework/_native
+.vscode
+/src
