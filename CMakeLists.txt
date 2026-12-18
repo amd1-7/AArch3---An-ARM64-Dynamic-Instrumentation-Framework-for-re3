@@ -24,17 +24,29 @@ if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
 endif()
 
 
-set(THIRD_PARTY_DIR ${CMAKE_CURRENT_SOURCE_DIR}/engine/lib)
 set(NATIVE_OUTPUT_DIR ${CMAKE_CURRENT_SOURCE_DIR}/framework/_native)
 set(INJECT_OUTPUT_DIR ${CMAKE_CURRENT_SOURCE_DIR}/framework/_inject)
 
 
-add_subdirectory(${THIRD_PARTY_DIR}/spdlog-1.17.0 EXCLUDE_FROM_ALL)
+include(FetchContent)
+
+FetchContent_Declare(
+    spdlog
+    URL https://github.com/gabime/spdlog/archive/refs/tags/v1.17.0.tar.gz
+)
+
+FetchContent_MakeAvailable(spdlog)
 
 if(AARCH3_BUILD_TESTS)
     set(BUILD_GMOCK OFF CACHE BOOL "" FORCE)
     set(INSTALL_GTEST OFF CACHE BOOL "" FORCE)
-    add_subdirectory(${THIRD_PARTY_DIR}/googletest EXCLUDE_FROM_ALL)
+
+    FetchContent_Declare(
+        googletest
+        URL https://github.com/google/googletest/archive/refs/tags/v1.17.0.tar.gz
+    )
+
+    FetchContent_MakeAvailable(googletest)
 endif()
 
 set(Python_ROOT_DIR ${CMAKE_CURRENT_SOURCE_DIR}/.venv CACHE PATH "")
